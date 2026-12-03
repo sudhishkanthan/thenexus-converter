@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Tamil Converter by Nexus Path Studios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="plugin-container">
+
+    <!-- Header Banner -->
+    <header class="plugin-header">
+      <div class="header-left">
+        <img src="LOGO.png" alt="The Tamil Converter by Nexus Path Studios" class="logo-banner">
+      </div>
+      <div class="header-right">
+        <span class="session-badge" id="sessionBadge" title="Session Active: Your text and font are automatically restored when you reopen the plugin">
+          <span class="session-dot"></span>
+          <span>Saved</span>
+        </span>
+        <button class="btn-tiny btn-history-toggle btn-icon-only" id="btnHelpGuide" title="Welcome Guide & Quick Info">
+          <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Selector Tabs -->
+    <div class="mode-btn-group">
+      <button class="mode-tab active" id="tabTanglish">
+        <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="4"/><line x1="6" y1="8" x2="6.01" y2="8"/><line x1="10" y1="8" x2="10.01" y2="8"/><line x1="14" y1="8" x2="14.01" y2="8"/><line x1="18" y1="8" x2="18.01" y2="8"/><line x1="6" y1="12" x2="6.01" y2="12"/><line x1="18" y1="12" x2="18.01" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
+        <span>Thanglish</span>
+      </button>
+      <button class="mode-tab" id="tabUniToSen">
+        <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <span>Uni ➔ SR</span>
+      </button>
+      <button class="mode-tab" id="tabSenToUni">
+        <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        <span>SR ➔ Uni</span>
+      </button>
+    </div>
+
+    <!-- Target Font Config Card with Dropdown & Favorite Star -->
+    <div class="font-config-card" id="fontConfigCard">
+      <!-- Hidden input synced for Photoshop layer scripts -->
+      <input type="hidden" id="fontNameInput" value="SR-Tamil001">
+
+      <div class="font-selector-row">
+        <span class="control-label">Font:</span>
+
+        <div class="font-dropdown-container">
+          <button type="button" class="font-dropdown-trigger" id="fontDropdownTrigger" title="Click to browse and select Tamil & SR Fonts">
+            <div class="font-trigger-info">
+              <span class="font-trigger-name" id="currentFontDisplay">SR-Tamil001</span>
+              <span class="font-trigger-badge" id="currentFontBadge">SR Font</span>
+            </div>
+            <div class="font-trigger-actions">
+              <span class="star-trigger-icon" id="triggerStarIcon" title="Toggle favorite for current font">★</span>
+              <svg class="icon-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+
+          <!-- Rich Font Dropdown Popover Menu -->
+          <div class="font-dropdown-popover" id="fontDropdownPopover" style="display: none;">
+            <!-- Search Bar -->
+            <div class="font-search-box">
+              <svg class="icon-curved icon-curved-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="fontSearchInput" placeholder="Search fonts (e.g. 045, Bamini)..." autocomplete="off" spellcheck="false">
+              <button type="button" class="btn-search-clear" id="btnFontSearchClear" style="display: none;">&times;</button>
+            </div>
+
+            <!-- Filter Options Tabs: All, Favorites, SR Series, Unicode -->
+            <div class="font-filter-tabs">
+              <button type="button" class="font-filter-tab active" data-filter="all" id="tabFontAll">
+                <span>All</span>
+                <span class="filter-count" id="countFontAll">0</span>
+              </button>
+              <button type="button" class="font-filter-tab" data-filter="favorites" id="tabFontFavorites">
+                <span>★ Favorites</span>
+                <span class="filter-count" id="countFontFav">0</span>
+              </button>
+              <button type="button" class="font-filter-tab" data-filter="sr" id="tabFontSR">
+                <span>SR Series</span>
+                <span class="filter-count" id="countFontSR">0</span>
+              </button>
+              <button type="button" class="font-filter-tab" data-filter="uni" id="tabFontUni">
+                <span>Unicode</span>
+                <span class="filter-count" id="countFontUni">0</span>
+              </button>
+            </div>
+
+            <!-- Font Items Scroll List -->
+            <div class="font-list-scroll" id="fontListScroll"></div>
+
+            <!-- Custom Font Manual Input Footer -->
+            <div class="font-custom-input-footer">
+              <input type="text" id="customFontInput" placeholder="Enter custom font name..." autocomplete="off">
+              <button type="button" class="btn-tiny" id="btnApplyCustomFont">Use Font</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Favorites Chips Bar -->
+      <div class="saved-fonts-bar">
+        <span class="saved-fonts-tag">★ Favs:</span>
+        <div class="saved-fonts-chips" id="savedFontsChips"></div>
+      </div>
+    </div>
+
+    <!-- Input Card -->
+    <div class="editor-card">
+      <div class="editor-header">
+        <div class="editor-title">
+          <span id="inputLabel">Thanglish Input</span>
+          <span class="char-count" id="inputCount">0 chars</span>
+        </div>
+        <div class="editor-actions">
+          <button class="btn-tiny" id="btnPaste">Paste</button>
+          <button class="btn-tiny" id="btnClear">Clear</button>
+        </div>
+      </div>
+      <textarea id="inputBox" placeholder="Type in English (e.g. 'vanakkam nanba, thamizh vaazhga')..." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    </div>
+
+    <!-- Tamil Unicode Translation Card (Visible in Thanglish Mode) -->
+    <div class="editor-card" id="uxpTamilUniCard">
+      <div class="editor-header">
+        <div class="editor-title">
+          <span>Tamil Unicode Translation</span>
+          <span class="char-count" id="uniCount">0 chars</span>
+        </div>
+        <div class="editor-actions">
+          <button class="btn-tiny" id="btnApplyUniLayer" title="Inject Tamil Unicode into Photoshop active text layer">
+            <svg class="icon-curved icon-curved-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Apply to Layer</span>
+          </button>
+          <button class="btn-tiny" id="btnCopyUnicode">
+            <svg class="icon-curved icon-curved-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="3" ry="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+      <textarea id="txtTamilUnicode" class="tamil-uni-box" readonly placeholder="Tamil Unicode appears here..."></textarea>
+    </div>
+
+    <!-- Sentamil Output Card -->
+    <div class="editor-card">
+      <div class="editor-header">
+        <div class="editor-title">
+          <span id="outputLabel">Sentamil (SR Font) Output</span>
+          <span class="char-count" id="outputCount">0 chars</span>
+        </div>
+        <button class="btn-tiny" id="btnCopy">
+          <svg class="icon-curved icon-curved-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="3" ry="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy SR</span>
+        </button>
+      </div>
+      <textarea id="outputBox" class="sr-font-box" readonly placeholder="Sentamil (SR Font) output will appear here..."></textarea>
+    </div>
+
+    <!-- Footer Action Buttons (Balanced in One Line) -->
+    <div class="footer-actions-row">
+      <button class="btn-primary-action btn-footer" id="btnApplyLayer" title="Inject Sentamil (SR) text into selected text layer in Photoshop">
+        <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Apply SR</span>
+      </button>
+      <button class="btn-ps btn-footer" id="btnApplyUnicodeMain" title="Inject Tamil Unicode text into selected text layer in Photoshop">
+        <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>Apply Uni</span>
+      </button>
+      <button class="btn-ps btn-footer" id="btnConvertActiveLayer" title="Convert active layer text in-place">
+        <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>In-Place</span>
+      </button>
+      <button class="btn-ps btn-footer" id="btnConvertAllLayers" title="Scan and convert all text layers in PSD">
+        <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Batch All</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Custom Right-Click Dropdown Menu for Word Suggestions & Quick Actions -->
+  <div class="ctx-menu" id="ctxMenu" style="display: none;">
+    <div class="ctx-section-title" id="ctxSugTitle">Word Suggestions</div>
+    <div class="ctx-sug-list" id="ctxSugList"></div>
+    <div class="ctx-divider" id="ctxSugDivider"></div>
+    <div class="ctx-item" id="ctxCut">Cut</div>
+    <div class="ctx-item" id="ctxCopy">Copy</div>
+    <div class="ctx-item" id="ctxPaste">Paste</div>
+    <div class="ctx-divider"></div>
+    <div class="ctx-item" id="ctxSelectAll">Select All</div>
+  </div>
+
+  <!-- Welcome / First Time User Onboarding Splash Modal -->
+  <div class="splash-modal-overlay" id="splashModal" style="display: none;">
+    <div class="splash-card">
+      <div class="splash-header">
+        <img src="LOGO.png" alt="The Tamil Converter by Nexus Path Studios" class="splash-logo">
+        <p class="splash-tagline">Professional Thanglish Transliteration & Sentamil (SR Font) Converter for Photoshop</p>
+      </div>
+
+      <div class="splash-features">
+        <div class="splash-feature-item">
+          <div class="splash-feature-icon">
+            <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </div>
+          <div class="splash-feature-text">
+            <strong>0ms Instant Phonetic Typing</strong>
+            <span>Type English/Thanglish (e.g. <em>vanakkam nanba</em>) and get instant Tamil Unicode + SR Font preview.</span>
+          </div>
+        </div>
+
+        <div class="splash-feature-item">
+          <div class="splash-feature-icon">
+            <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          </div>
+          <div class="splash-feature-text">
+            <strong>330+ SR & Unicode Fonts</strong>
+            <span>Interactive typography browser with live previews. Apply directly to your Photoshop text layers in 1 click.</span>
+          </div>
+        </div>
+
+        <div class="splash-feature-item">
+          <div class="splash-feature-icon">
+            <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+          </div>
+          <div class="splash-feature-text">
+            <strong>In-Place & Batch Layer Conversion</strong>
+            <span>Convert active layer or all text layers in PSD posters while preserving styling and applying the chosen Tamil font.</span>
+          </div>
+        </div>
+
+        <div class="splash-feature-item">
+          <div class="splash-feature-icon">
+            <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="splash-feature-text">
+            <strong>Right-Click Word Suggestions</strong>
+            <span>Right-click any word in the input box to instantly pick candidate spellings and Google transliteration options.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="splash-footer">
+        <label class="splash-checkbox-label">
+          <input type="checkbox" id="chkDoNotShowAgain" checked>
+          <span>Don't show this screen automatically on startup</span>
+        </label>
+        <button class="btn-primary-action splash-btn-start" id="btnDismissSplash">
+          <span>Get Started</span>
+          <svg class="icon-curved" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Toast Notification -->
+  <div class="status-toast" id="statusToast">
+    <span id="toastMsg">Ready</span>
+  </div>
+
+  <script src="converter.js"></script>
+  <script src="plugin.js"></script>
+</body>
+</html>

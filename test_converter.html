@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sen-Tamil Converter by Nexus Path Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta+Malar:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f1319;
+      --bg-card: #181d27;
+      --bg-input: #11151e;
+      --border: #283344;
+      --accent-blue: #185cac;
+      --accent-navy: #1a3258;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #f59e0b;
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #1a3258 0%, #0d1e38 100%);
+      border: 1px solid #2d456b;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-wrap {
+      text-align: center;
+      width: 100%;
+    }
+
+    .logo-img {
+      max-width: 220px;
+      max-height: 42px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+    }
+
+    .header-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-branding {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ps-badge {
+      background: #001e36;
+      color: #31a8ff;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #1473e6;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    p.subtitle {
+      font-size: 13px;
+      color: var(--accent-cyan);
+    }
+
+    /* Mode Navigation Tabs */
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 16px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #185cac 0%, #1a3258 100%);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 4px 12px rgba(24, 92, 172, 0.35);
+    }
+
+    /* Quick Presets Bar */
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .preset-chip {
+      background: #202735;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-chip:hover {
+      background: #185cac;
+      color: #ffffff;
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+
+    /* Suggestions Section */
+    .suggestions-container {
+      background: #151b26;
+      border: 1px solid #2e3e56;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .suggestions-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .suggestions-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sug-pill {
+      background: linear-gradient(135deg, #1e2837 0%, #17202d 100%);
+      border: 1px solid #3b82f6;
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .sug-pill:hover {
+      background: #185cac;
+      border-color: #60a5fa;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .sug-sr-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #93c5fd;
+    }
+
+    /* Converter Layouts */
+    .grid-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-trio {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-duo, .grid-trio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-mode {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #252e3d;
+      color: var(--accent-cyan);
+      border: 1px solid #334155;
+    }
+
+    .counter {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #ffffff;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    .tamil-preview-font {
+      font-family: 'Mukta Malar', 'Nirmala UI', sans-serif !important;
+      font-size: 16px !important;
+      color: #6ee7b7 !important;
+    }
+
+    .sr-output-font {
+      font-family: 'JetBrains Mono', monospace, sans-serif !important;
+      color: #38bdf8 !important;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-copy {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .btn-copy:hover {
+      background: #14b8a6;
+      transform: translateY(-1px);
+    }
+
+    .btn-clear {
+      background: #334155;
+      color: #cbd5e1;
+    }
+    .btn-clear:hover {
+      background: #475569;
+      color: #fff;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="text"] {
+      background: var(--bg-input);
+      color: var(--text-white);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Instructions Section */
+    .instructions-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .instructions-card h2 {
+      font-size: 15px;
+      color: #38bdf8;
+    }
+
+    .instructions-card ol, .instructions-card ul {
+      padding-left: 20px;
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .instructions-card code {
+      background: #0d1117;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fca5a5;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      border-left: 4px solid var(--success);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      font-size: 13px;
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header with Logo -->
+    <header>
+      <div class="logo-wrap">
+        <img class="logo-img" src="LOGO.png" alt="Nexus Path Studios Logo">
+      </div>
+      <div class="header-sub-row">
+        <div class="header-branding">
+          <div class="ps-badge">PS</div>
+          <div>
+            <h1>Sen-Tamil Converter & Tanglish Studio</h1>
+            <p class="subtitle">by Nexus Path Studios • Real-Time Tanglish Transliteration & SR Font Converter</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-copy" id="btnCopyAll">📋 Copy SR-Tamil</button>
+          <button class="btn btn-clear" id="btnClearAll">Clear All</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode Tabs -->
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tabTanglish" data-mode="tanglish">
+        <span>⌨️ Thanglish ➔ Tamil & SR</span>
+      </button>
+      <button class="tab-btn" id="tabUniToSen" data-mode="uni2sen">
+        <span>🔤 Unicode ➔ Sentamil (SR)</span>
+      </button>
+      <button class="tab-btn" id="tabSenToUni" data-mode="sen2uni">
+        <span>🔄 Sentamil (SR) ➔ Unicode</span>
+      </button>
+    </div>
+
+    <!-- Quick Presets -->
+    <div class="presets-bar">
+      <span class="preset-label">💡 Quick Presets:</span>
+      <span class="preset-chip" data-tanglish="ராவண thalaigal arakatallai" data-tamil="ராவண தலைகள் அறக்கட்டளை">ராவண thalaigal arakatallai</span>
+      <span class="preset-chip" data-tanglish="Sudhish Kaanthan" data-tamil="சுதிஷ் காந்தன்">Sudhish Kaanthan</span>
+      <span class="preset-chip" data-tanglish="vanakkam nanba" data-tamil="வணக்கம் நண்பா">vanakkam nanba</span>
+      <span class="preset-chip" data-tanglish="iniya piranthanaal vaazhthukkal" data-tamil="இனிய பிறந்தநாள் வாழ்த்துக்கள்">iniya piranthanaal vaazhthukkal</span>
+      <span class="preset-chip" data-tanglish="thamizh vaazhga!" data-tamil="தமிழ் வாழ்க!">thamizh vaazhga!</span>
+      <span class="preset-chip" data-tanglish="subha muhurtham" data-tamil="சுப முகூர்த்தம்">subha muhurtham</span>
+      <span class="preset-chip" data-tanglish="sri ramajayam" data-tamil="ஸ்ரீ ராமஜெயம்">sri ramajayam</span>
+      <span class="preset-chip" data-tanglish="thirumanam pathirikai" data-tamil="திருமணம் பத்திரிகை">thirumanam pathirikai</span>
+      <span class="preset-chip" data-tanglish="chennai madurai kovai" data-tamil="சென்னை மதுரை கோவை">chennai madurai kovai</span>
+    </div>
+
+    <!-- Suggestions Bar (Visible in Tanglish Mode) -->
+    <div class="suggestions-container" id="suggestionsContainer">
+      <div class="suggestions-header">
+        <span>✨ Word Suggestions (Tamil Unicode & SR Font Style) - Click to pick:</span>
+        <span id="sugStatus" style="color: #94a3b8; font-size: 11px;">Type in English / Thanglish</span>
+      </div>
+      <div class="suggestions-list" id="suggestionsList">
+        <span style="color: #64748b; font-size: 12px; font-style: italic;">Suggestions will appear here as you type...</span>
+      </div>
+    </div>
+
+    <!-- Main Output Cards -->
+    <div id="layoutContainer" class="grid-trio">
+
+      <!-- Panel 1: Input -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="lblInput">
+            <span>⌨️ Thanglish Input</span>
+            <span class="badge-mode">Input</span>
+          </span>
+          <span class="counter" id="cntInput">0 chars</span>
+        </div>
+        <textarea id="txtInput" placeholder="Type in Thanglish (e.g. vanakkam nanba, thamizh vaazhga)..."></textarea>
+      </div>
+
+      <!-- Panel 2: Tamil Unicode Preview / Translation -->
+      <div class="card" id="cardTamilUnicode">
+        <div class="card-header">
+          <span class="card-title">
+            <span>🇮🇳 Tamil Unicode</span>
+            <span class="badge-mode">Unicode</span>
+          </span>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button class="btn btn-copy" id="btnCopyUnicode" style="padding: 4px 8px; font-size: 11px;">Copy</button>
+            <span class="counter" id="cntUnicode">0 chars</span>
+          </div>
+        </div>
+        <textarea id="txtTamilUnicode" class="tamil-preview-font" readonly placeholder="Tamil Unicode script appears here..."></textarea>
+      </div>
+
+      <!-- Panel 3: Sentamil (SR Font) Output -->
+      <div class="card" id="cardSentamil">
+        <div class="card-header">
+          <span class="card-title" id="lblOutput">
+            <span>🔤 Sentamil (SR) Style</span>
+            <span class="badge-mode">SR-Tamil</span>
+          </span>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button class="btn btn-copy" id="btnCopySentamil" style="padding: 4px 8px; font-size: 11px;">Copy</button>
+            <span class="counter" id="cntSentamil">0 chars</span>
+          </div>
+        </div>
+        <textarea id="txtSentamil" class="sr-output-font" readonly placeholder="Sentamil (SR Font) characters appear here..."></textarea>
+      </div>
+
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <div class="select-wrap">
+        <label for="selEncoding" style="font-size: 12px; color: #94a3b8;">Encoding:</label>
+        <select id="selEncoding">
+          <option value="ansi" selected>Standard ANSI (SR-Tamil / STMZH TTF)</option>
+          <option value="pua">Symbol / PUA (\uF000-\uF0FF Photoshop)</option>
+        </select>
+      </div>
+
+      <div class="select-wrap">
+        <label for="txtTargetFont" style="font-size: 12px; color: #94a3b8;">Photoshop Font:</label>
+        <input type="text" id="txtTargetFont" value="SR-Tamil" style="width: 130px;">
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="instructions-card">
+      <h2>🎨 How to use in Adobe Photoshop</h2>
+      <ol>
+        <li><strong>Stand-Alone 1-Click Setup:</strong> Run <code>Setup_SenTamil_Converter.exe</code> to automatically detect your Adobe Photoshop installations and install the script with zero setup!</li>
+        <li><strong>Inside Photoshop:</strong>
+          <ul>
+            <li>Go to <code>File &gt; Scripts &gt; Sentamil_Converter</code>.</li>
+            <li>Select <strong>"Thanglish ➔ Tamil & SR"</strong> mode.</li>
+            <li>Type in English (e.g. <code>vanakkam nanba</code>) — live Tamil Unicode suggestions appear instantly, and the text is automatically converted to Sentamil SR font style!</li>
+            <li>Click <strong>"Apply to Active Layer"</strong> — the layer contents and font (<code>SR-Tamil</code>) update in 1 click!</li>
+        <li><strong>⚠️ Important Photoshop Character Panel Setting:</strong>
+          <ul>
+            <li>Ensure that <strong>"All Caps" (TT)</strong> is turned <strong>OFF</strong> in the Photoshop Character panel (<code>Window &gt; Character</code>).</li>
+            <li>Sentamil / SR fonts use <em>case-sensitive</em> characters (e.g. lowercase <code>ï</code> is <code>க</code>, but uppercase <code>Ï</code> is <code>டீ</code>; lowercase <code>i</code> is <code>ஷ்</code>, but uppercase <code>I</code> is <code>ணூ</code>).</li>
+            <li>Keeping All-Caps ON will cause Photoshop to turn <code>க</code> into <code>டீ</code> and <code>ஷ்</code> into <code>ணூ</code>!</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="converter.js"></script>
+  <script>
+    let currentMode = 'tanglish'; // 'tanglish' | 'uni2sen' | 'sen2uni'
+
+    const tabTanglish = document.getElementById('tabTanglish');
+    const tabUniToSen = document.getElementById('tabUniToSen');
+    const tabSenToUni = document.getElementById('tabSenToUni');
+
+    const layoutContainer = document.getElementById('layoutContainer');
+    const cardTamilUnicode = document.getElementById('cardTamilUnicode');
+    const suggestionsContainer = document.getElementById('suggestionsContainer');
+    const suggestionsList = document.getElementById('suggestionsList');
+    const sugStatus = document.getElementById('sugStatus');
+
+    const txtInput = document.getElementById('txtInput');
+    const txtTamilUnicode = document.getElementById('txtTamilUnicode');
+    const txtSentamil = document.getElementById('txtSentamil');
+
+    const lblInput = document.getElementById('lblInput');
+    const lblOutput = document.getElementById('lblOutput');
+
+    const cntInput = document.getElementById('cntInput');
+    const cntUnicode = document.getElementById('cntUnicode');
+    const cntSentamil = document.getElementById('cntSentamil');
+
+    const selEncoding = document.getElementById('selEncoding');
+    const txtTargetFont = document.getElementById('txtTargetFont');
+
+    const btnCopyAll = document.getElementById('btnCopyAll');
+    const btnCopyUnicode = document.getElementById('btnCopyUnicode');
+    const btnCopySentamil = document.getElementById('btnCopySentamil');
+    const btnClearAll = document.getElementById('btnClearAll');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2200);
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      tabTanglish.classList.remove('active');
+      tabUniToSen.classList.remove('active');
+      tabSenToUni.classList.remove('active');
+
+      if (mode === 'tanglish') {
+        tabTanglish.classList.add('active');
+        layoutContainer.className = 'grid-trio';
+        cardTamilUnicode.style.display = 'flex';
+        suggestionsContainer.style.display = 'flex';
+        lblInput.innerHTML = '<span>⌨️ Thanglish Input</span><span class="badge-mode">Input</span>';
+        lblOutput.innerHTML = '<span>🔤 Sentamil (SR) Style</span><span class="badge-mode">SR-Tamil</span>';
+        txtInput.placeholder = 'Type in Thanglish (e.g. vanakkam nanba, thamizh vaazhga)...';
+      } else if (mode === 'uni2sen') {
+        tabUniToSen.classList.add('active');
+        layoutContainer.className = 'grid-duo';
+        cardTamilUnicode.style.display = 'none';
+        suggestionsContainer.style.display = 'none';
+        lblInput.innerHTML = '<span>🇮🇳 Tamil Unicode Input</span><span class="badge-mode">Unicode</span>';
+        lblOutput.innerHTML = '<span>🔤 Sentamil (SR) Output</span><span class="badge-mode">SR-Tamil</span>';
+        txtInput.placeholder = 'Type or paste Tamil Unicode text here...';
+      } else {
+        tabSenToUni.classList.add('active');
+        layoutContainer.className = 'grid-duo';
+        cardTamilUnicode.style.display = 'none';
+        suggestionsContainer.style.display = 'none';
+        lblInput.innerHTML = '<span>🔤 Sentamil (SR) Input</span><span class="badge-mode">SR-Tamil</span>';
+        lblOutput.innerHTML = '<span>🇮🇳 Tamil Unicode Output</span><span class="badge-mode">Unicode</span>';
+        txtInput.placeholder = 'Paste Sentamil (SR) text here (e.g. kðÂïD)...';
+      }
+
+      processConversion();
+    }
+
+    tabTanglish.addEventListener('click', () => setMode('tanglish'));
+    tabUniToSen.addEventListener('click', () => setMode('uni2sen'));
+    tabSenToUni.addEventListener('click', () => setMode('sen2uni'));
+
+    function updateSuggestions(word) {
+      if (!word || !word.trim()) {
+        suggestionsList.innerHTML = '<span style="color: #64748b; font-size: 12px; font-style: italic;">Type a word in Thanglish to see suggestions...</span>';
+        sugStatus.textContent = 'Awaiting input...';
+        return;
+      }
+      sugStatus.textContent = 'Suggestions for "' + word + '":';
+      const sugs = SentamilConverter.getTanglishSuggestions(word);
+      if (!sugs || sugs.length === 0) {
+        suggestionsList.innerHTML = '<span style="color: #64748b; font-size: 12px;">No specific suggestions</span>';
+        return;
+      }
+
+      suggestionsList.innerHTML = '';
+      sugs.forEach(s => {
+        const pill = document.createElement('div');
+        pill.className = 'sug-pill';
+        pill.innerHTML = `<span>${s.unicode}</span><span class="sug-sr-tag">${s.sr}</span>`;
+        pill.addEventListener('click', () => {
+          replaceActiveWordWith(s.unicode);
+        });
+        suggestionsList.appendChild(pill);
+      });
+    }
+
+    function replaceActiveWordWith(tamilWord) {
+      const src = txtInput.value;
+      const tokens = src.split(/(\s+)/);
+      for (let i = tokens.length - 1; i >= 0; i--) {
+        if (tokens[i].match(/[a-zA-Z]/)) {
+          tokens[i] = tamilWord;
+          break;
+        }
+      }
+      txtInput.value = tokens.join('');
+      processConversion();
+    }
+
+    function processConversion() {
+      const raw = txtInput.value;
+      const enc = selEncoding.value;
+
+      cntInput.textContent = `${raw.length} chars`;
+
+      if (!raw) {
+        txtTamilUnicode.value = '';
+        txtSentamil.value = '';
+        cntUnicode.textContent = '0 chars';
+        cntSentamil.textContent = '0 chars';
+        if (currentMode === 'tanglish') updateSuggestions('');
+        return;
+      }
+
+      if (currentMode === 'tanglish') {
+        const tamilUni = SentamilConverter.tanglishToTamil(raw);
+        const srText = SentamilConverter.unicodeToSentamil(tamilUni, enc);
+
+        txtTamilUnicode.value = tamilUni;
+        txtSentamil.value = srText;
+
+        cntUnicode.textContent = `${tamilUni.length} chars`;
+        cntSentamil.textContent = `${srText.length} chars`;
+
+        // Extract last word being typed
+        const clean = raw.replace(/[^a-zA-Z\s]/g, ' ');
+        const parts = clean.split(/\s+/);
+        let lastWord = '';
+        for (let p = parts.length - 1; p >= 0; p--) {
+          if (parts[p].length > 0) {
+            lastWord = parts[p];
+            break;
+          }
+        }
+        updateSuggestions(lastWord);
+
+      } else if (currentMode === 'uni2sen') {
+        const srText = SentamilConverter.unicodeToSentamil(raw, enc);
+        txtSentamil.value = srText;
+        cntSentamil.textContent = `${srText.length} chars`;
+      } else {
+        const uniText = SentamilConverter.sentamilToUnicode(raw, enc);
+        txtSentamil.value = uniText;
+        cntSentamil.textContent = `${uniText.length} chars`;
+      }
+    }
+
+    txtInput.addEventListener('input', processConversion);
+    selEncoding.addEventListener('change', processConversion);
+
+    // Preset Chips
+    document.querySelectorAll('.preset-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (currentMode === 'tanglish') {
+          txtInput.value = chip.getAttribute('data-tanglish');
+        } else if (currentMode === 'uni2sen') {
+          txtInput.value = chip.getAttribute('data-tamil');
+        } else {
+          txtInput.value = SentamilConverter.unicodeToSentamil(chip.getAttribute('data-tamil'), 'ansi');
+        }
+        processConversion();
+      });
+    });
+
+    // Copy actions
+    btnCopyAll.addEventListener('click', () => {
+      const val = txtSentamil.value;
+      if (!val) return;
+      navigator.clipboard.writeText(val).then(() => showToast('SR-Tamil copied to clipboard!'));
+    });
+
+    btnCopyUnicode.addEventListener('click', () => {
+      const val = txtTamilUnicode.value;
+      if (!val) return;
+      navigator.clipboard.writeText(val).then(() => showToast('Tamil Unicode copied!'));
+    });
+
+    btnCopySentamil.addEventListener('click', () => {
+      const val = txtSentamil.value;
+      if (!val) return;
+      navigator.clipboard.writeText(val).then(() => showToast('SR-Tamil copied!'));
+    });
+
+    btnClearAll.addEventListener('click', () => {
+      txtInput.value = '';
+      txtTamilUnicode.value = '';
+      txtSentamil.value = '';
+      cntInput.textContent = '0 chars';
+      cntUnicode.textContent = '0 chars';
+      cntSentamil.textContent = '0 chars';
+      if (currentMode === 'tanglish') updateSuggestions('');
+      txtInput.focus();
+    });
+
+    // Initialize with default
+    txtInput.value = 'vanakkam nanba, thamizh vaazhga!';
+    setMode('tanglish');
+  </script>
+</body>
+</html>
